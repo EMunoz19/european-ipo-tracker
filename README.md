@@ -21,6 +21,10 @@ python pipeline/build_dataset.py --prices   # adds 1M/3M/6M/12M returns vs local
 
 Open `docs/index.html` in a browser. To publish it, push the repo to GitHub and in Settings → Pages choose "Deploy from a branch", branch `main`, folder `/docs`.
 
+## Automatic updates
+
+A GitHub Action (`.github/workflows/update-data.yml`) reruns the pipeline with prices every Monday, whenever `data/deals.csv` or the pipeline changes, and on demand from the Actions tab. It commits the new `docs/data.js`, and GitHub Pages republishes the site. If a first-day close is missing in the CSV, the Action fills it from Yahoo Finance and links that as the source.
+
 ## Adding a deal
 
 Add a row to `data/deals.csv`. Leave `range_low`/`range_high` empty for fixed-price offers, and leave `first_open`/`first_close` empty if you can't verify them. Every row needs a source URL for its pricing and one for its first-day trade. Then rerun the pipeline.

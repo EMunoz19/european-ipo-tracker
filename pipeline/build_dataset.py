@@ -59,19 +59,33 @@ def pct(a, b):
     return a / b - 1
 
 
-def aftermarket_returns(row):
-    """Stock return from the offer price and benchmark return from the
-    close before listing, at each horizon. Returns {} if data is missing."""
+def history(ticker, start):
+    """Daily prices with a plain date index. Returns (close, adj_close)."""
     import yfinance as yf  # imported here so the base build needs no network
 
-    start = pd.Timestamp(row.listing_date) - pd.Timedelta(days=10)
-    stock = yf.download(row.yahoo_ticker, start=start, auto_adjust=True, progress=False)["Close"].squeeze()
+    h = yf.Ticker(ticker).history(start=start.strftime("%Y-%m-%d"), auto_adjust=False)
+    if h is None or h.empty:
+        return pd.Series(dtype=float), pd.Series(dtype=float)
+    idx = h.index.tz_localize(None) if getattr(h.index, "tz", None) is not None else h.index
+    h.index = pd.DatetimeIndex(idx).normalize()
+    adj = h["Adj Close"] if "Adj Close" in h.columns else h["Close"]
+    return h["Close"].dropna(), adj.dropna()
+
+
+def aftermarket_returns(row):
+    """Stock return from the offer price and benchmark return from the
+    close before listing, at each horizon. Returns {} if data is missing.
+    Also reports the raw first-day close from Yahoo as 'listing_close'."""
+    listing = pd.Timestamp(row.listing_date)
+    start = listing - pd.Timedelta(days=10)
+    raw, stock = history(row.yahoo_ticker, start)
     bench_t = BENCHMARKS.get(row.exchange)
-    bench = yf.download(bench_t, start=start, auto_adjust=True, progress=False)["Close"].squeeze()
+    _, bench = history(bench_t, start)
     if stock.empty or bench.empty:
+        print(f"[warn] {row.company}: no price data for {row.yahoo_ticker} or {bench_t}")
         return {}
 
-    listing = pd.Timestamp(row.listing_date)
+    raw = raw[raw.index >= listing]
     stock = stock[stock.index >= listing]
     bench_before = bench[bench.index < listing]
     bench_after = bench[bench.index >= listing]
@@ -95,6 +109,8 @@ def aftermarket_returns(row):
     if out["latest"]["benchmark"] is not None:
         out["latest"]["excess"] = out["latest"]["stock"] - out["latest"]["benchmark"]
     out["benchmark_ticker"] = bench_t
+    if not raw.empty and raw.index[0] == listing:
+        out["listing_close"] = float(raw.iloc[0])
     return out
 
 
@@ -125,6 +141,13 @@ def main():
             except Exception as e:  # keep the build going if one ticker fails
                 print(f"[warn] {row.company}: {e}")
                 d["aftermarket"] = {}
+            # Fill a missing first-day close from Yahoo, and say so in the source field.
+            lc = d["aftermarket"].get("listing_close")
+            if d.get("first_close") is None and lc is not None:
+                d["first_close"] = round(lc, 4)
+                d["day1_close_return"] = pct(lc, row.offer_price)
+                d["source_day1"] = f"https://finance.yahoo.com/quote/{row.yahoo_ticker}/history/"
+                print(f"[info] {row.company}: first-day close {lc:.2f} filled from Yahoo Finance")
         deals.append(d)
 
     payload = {
@@ -136,7 +159,7 @@ def main():
     OUT_JS.write_text("window.ECM_DATA = " + json.dumps(payload, ensure_ascii=False, indent=1) + ";\n", encoding="utf-8")
 
     # Console summary
-    s = df.dropna(subset=["day1_close_return"])
+    s = pd.DataFrame(deals).dropna(subset=["day1_close_return"])
     print(f"{len(df)} deals, {len(s)} with a verified first-day close")
     print(s.groupby("pricing_bucket")["day1_close_return"].agg(["count", "mean", "median"]).round(4))
     print(f"wrote {OUT_JS.relative_to(ROOT)}")
