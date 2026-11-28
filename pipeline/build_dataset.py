@@ -93,17 +93,25 @@ def aftermarket_returns(row):
         return {}
     bench_base = float(bench_before.iloc[-1])
 
+    # Total return from the offer price: the raw first-day close against the offer,
+    # chained with adjusted-price growth after day one. Dividing adjusted prices by
+    # the raw offer price directly would understate returns for dividend payers,
+    # because Yahoo lowers all past adjusted prices by every later dividend.
+    first_raw = float(raw.iloc[0]) if not raw.empty else float(stock.iloc[0])
+    first_adj = float(stock.iloc[0])
+    tr = lambda i: (first_raw / row.offer_price) * (float(stock.iloc[i]) / first_adj) - 1
+
     out = {}
     for label, n in HORIZONS.items():
         if len(stock) <= n or len(bench_after) <= n:
             out[label] = None
             continue
-        s = float(stock.iloc[n]) / row.offer_price - 1
+        s = tr(n)
         b = float(bench_after.iloc[n]) / bench_base - 1
         out[label] = {"stock": s, "benchmark": b, "excess": s - b}
     out["latest"] = {
         "date": stock.index[-1].strftime("%Y-%m-%d"),
-        "stock": float(stock.iloc[-1]) / row.offer_price - 1,
+        "stock": tr(-1),
         "benchmark": float(bench_after.iloc[-1]) / bench_base - 1 if not bench_after.empty else None,
     }
     if out["latest"]["benchmark"] is not None:
