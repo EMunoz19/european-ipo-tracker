@@ -205,7 +205,7 @@ const draw = () => {
   });
   svg.innerHTML = g;
 };
-const ro1 = new ResizeObserver(draw); ro1.observe(svg);
+const ro1 = new ResizeObserver(draw); ro1.observe(svg); draw(); addEventListener('load', draw);
 document.getElementById('mult').innerHTML = [...deals].sort((a, b) => a.listing_date.localeCompare(b.listing_date)).map(d => {
   const has = d.range_position != null;
   return `<div><span class="t"><span>${esc(short(d.company))}</span><em>${esc(d.pricing_bucket)}</em></span>
@@ -251,7 +251,7 @@ const drawAf = () => {
   });
   afsvg.innerHTML = g;
 };
-const ro2 = new ResizeObserver(drawAf); ro2.observe(afsvg);
+const ro2 = new ResizeObserver(drawAf); ro2.observe(afsvg); drawAf(); addEventListener('load', drawAf);
 const af = document.getElementById('after');
 if (D.has_aftermarket) {
   const Hs = ['1M', '3M', '6M', '12M'];
@@ -293,7 +293,7 @@ const drawSc = () => {
   }
   scsvg.innerHTML = g;
 };
-const ro3 = new ResizeObserver(drawSc); ro3.observe(scsvg);
+const ro3 = new ResizeObserver(drawSc); ro3.observe(scsvg); drawSc(); addEventListener('load', drawSc);
 
 const groups = [['All deals', null, deals]];
 for (const b of ORDER) { const g = deals.filter(d => d.pricing_bucket === b); if (g.length) groups.push([b, 'Pricing outcome', g]); }
