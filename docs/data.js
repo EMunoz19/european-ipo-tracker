@@ -1,5 +1,5 @@
 window.ECM_DATA = {
- "generated": "2026-11-30",
+ "generated": "2026-12-01",
  "has_aftermarket": true,
  "benchmarks": {
   "Frankfurt": "^GDAXI",
@@ -56,10 +56,10 @@ window.ECM_DATA = {
      "excess": -0.7235804873443512
     },
     "latest": {
-     "date": "2026-11-30",
+     "date": "2026-12-01",
      "stock": -0.7434615355271559,
-     "benchmark": 0.40846491127737994,
-     "excess": -1.1519264468045358
+     "benchmark": 0.4167279306338303,
+     "excess": -1.1601894661609862
     },
     "benchmark_ticker": "^GDAXI",
     "listing_close": 23.059999465942383
@@ -111,10 +111,10 @@ window.ECM_DATA = {
      "excess": 0.651335481790589
     },
     "latest": {
-     "date": "2026-11-30",
-     "stock": 2.527700781824817,
-     "benchmark": 0.26988218496016714,
-     "excess": 2.25781859686465
+     "date": "2026-12-01",
+     "stock": 2.6025163916101577,
+     "benchmark": 0.2705956870463533,
+     "excess": 2.3319207045638044
     },
     "benchmark_ticker": "^SSMI",
     "listing_close": 64.0
@@ -156,9 +156,9 @@ window.ECM_DATA = {
      "excess": 0.21176698846968067
     },
     "6M": {
-     "stock": 0.41785693406303315,
+     "stock": 0.4178570814872,
      "benchmark": 0.031059289249419253,
-     "excess": 0.3867976448136139
+     "excess": 0.38679779223778077
     },
     "12M": {
      "stock": 0.12928562715759062,
@@ -166,10 +166,10 @@ window.ECM_DATA = {
      "excess": 0.12997511043016952
     },
     "latest": {
-     "date": "2026-11-30",
+     "date": "2026-12-01",
      "stock": 0.1539803544453786,
-     "benchmark": 0.2623094260099097,
-     "excess": -0.10832907156453109
+     "benchmark": 0.2659060165077627,
+     "excess": -0.11192566206238408
     },
     "benchmark_ticker": "^AEX",
     "listing_close": 16.350000381469727
@@ -221,10 +221,10 @@ window.ECM_DATA = {
      "excess": -0.5482549310146101
     },
     "latest": {
-     "date": "2026-11-30",
-     "stock": -0.04940519598105764,
-     "benchmark": 0.7838575799645879,
-     "excess": -0.8332627759456456
+     "date": "2026-12-01",
+     "stock": -0.05026160726820894,
+     "benchmark": 0.7916115149581493,
+     "excess": -0.8418731222263582
     },
     "benchmark_ticker": "^IBEX",
     "listing_close": 24.5
@@ -276,10 +276,10 @@ window.ECM_DATA = {
      "excess": 0.6133788528437749
     },
     "latest": {
-     "date": "2026-11-30",
-     "stock": 0.7778570992606024,
-     "benchmark": 0.2997703294950478,
-     "excess": 0.47808676976555464
+     "date": "2026-12-01",
+     "stock": 0.7366071428571428,
+     "benchmark": 0.3066901147687915,
+     "excess": 0.4299170280883513
     },
     "benchmark_ticker": "^FTSE",
     "listing_close": 385.0
@@ -331,10 +331,10 @@ window.ECM_DATA = {
      "excess": -0.5217764764593744
     },
     "latest": {
-     "date": "2026-11-30",
-     "stock": 0.36063398767686317,
-     "benchmark": 0.37747076312191474,
-     "excess": -0.016836775445051577
+     "date": "2026-12-01",
+     "stock": 0.35925413431243913,
+     "benchmark": 0.38343688407791476,
+     "excess": -0.02418274976547563
     },
     "benchmark_ticker": "^IBEX",
     "listing_close": 15.0
@@ -386,10 +386,10 @@ window.ECM_DATA = {
      "excess": -0.5082194322390832
     },
     "latest": {
-     "date": "2026-11-30",
-     "stock": -0.3825752642896294,
-     "benchmark": 0.2334724312707681,
-     "excess": -0.6160476955603975
+     "date": "2026-12-01",
+     "stock": -0.38147273694220696,
+     "benchmark": 0.23416547599837223,
+     "excess": -0.6156382129405792
     },
     "benchmark_ticker": "^SSMI",
     "listing_close": 49.0
@@ -441,10 +441,10 @@ window.ECM_DATA = {
      "excess": 0.05939666501271734
     },
     "latest": {
-     "date": "2026-11-30",
-     "stock": 0.4856312304246655,
-     "benchmark": 0.2609670463061391,
-     "excess": 0.2246641841185264
+     "date": "2026-12-01",
+     "stock": 0.5146414070094691,
+     "benchmark": 0.25957860939854527,
+     "excess": 0.2550627976109239
     },
     "benchmark_ticker": "^OMX",
     "listing_close": 90.98999786376953
@@ -496,10 +496,10 @@ window.ECM_DATA = {
      "excess": -0.57563692078121
     },
     "latest": {
-     "date": "2026-11-30",
-     "stock": -0.15966739170772437,
-     "benchmark": 0.21528790999375413,
-     "excess": -0.3749553017014785
+     "date": "2026-12-01",
+     "stock": -0.15737767750866183,
+     "benchmark": 0.21394976987936287,
+     "excess": -0.3713274473880247
     },
     "benchmark_ticker": "^OMX",
     "listing_close": 16.0
@@ -547,10 +547,10 @@ window.ECM_DATA = {
     },
     "12M": null,
     "latest": {
-     "date": "2026-11-30",
-     "stock": -0.3989509348984167,
-     "benchmark": 0.031570707679876575,
-     "excess": -0.4305216425782933
+     "date": "2026-12-01",
+     "stock": -0.38583435522701504,
+     "benchmark": 0.03760108898625836,
+     "excess": -0.4234354442132734
     },
     "benchmark_ticker": "^GDAXI"
    }
@@ -597,10 +597,10 @@ window.ECM_DATA = {
     },
     "12M": null,
     "latest": {
-     "date": "2026-11-30",
-     "stock": -0.6385599899291993,
-     "benchmark": 0.09830845314543857,
-     "excess": -0.7368684430746378
+     "date": "2026-12-01",
+     "stock": -0.642400016784668,
+     "benchmark": 0.10160765417568052,
+     "excess": -0.7440076709603485
     },
     "benchmark_ticker": "^AEX",
     "listing_close": 32.849998474121094
