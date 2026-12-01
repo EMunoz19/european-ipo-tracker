@@ -8,6 +8,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver' in window)document.documentElement.classList.add('motion')</script>
+
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 <script src="data.js"></script>
 </head>
@@ -196,9 +198,9 @@ const draw = () => {
     const y = T + rh * i + rh / 2, c = BK[d.pricing_bucket];
     g += `<text x="${L - 12}" y="${y + 4.5}" text-anchor="end" ${SANS} font-weight="500" font-size="14" fill="${TX}">${esc(nameOf(d, narrow))}</text>`;
     const o = d.day1_open_return, cl = d.day1_close_return;
-    if (o != null && cl != null) g += `<line x1="${x(o)}" x2="${x(cl)}" y1="${y}" y2="${y}" stroke="${c}" stroke-width="2" opacity=".55"/>`;
-    if (o != null) g += `<circle cx="${x(o)}" cy="${y}" r="5" fill="#111829" stroke="${c}" stroke-width="1.8"/>`;
-    if (cl != null) g += `<circle cx="${x(cl)}" cy="${y}" r="6" fill="${c}"/>`;
+    if (o != null && cl != null) g += `<line class="seg" pathLength="1" style="--i:${i}" x1="${x(o)}" x2="${x(cl)}" y1="${y}" y2="${y}" stroke="${c}" stroke-width="2" opacity=".55"/>`;
+    if (o != null) g += `<circle style="--i:${i}" cx="${x(o)}" cy="${y}" r="5" fill="#111829" stroke="${c}" stroke-width="1.8"/>`;
+    if (cl != null) g += `<circle style="--i:${i}" cx="${x(cl)}" cy="${y}" r="6" fill="${c}"/>`;
     const pts = [o, cl].filter(v => v != null).map(x), lab = cl != null ? fp(cl) : fp(o) + ' open';
     const right = Math.max(...pts) + 11, left = Math.min(...pts) - 11, room = W - right > lab.length * 7.5;
     g += `<text x="${room ? right : left}" y="${y + 4.5}" ${SANS} font-size="13.5" font-weight="600" fill="${TX2}" text-anchor="${room ? 'start' : 'end'}" font-variant-numeric="tabular-nums">${esc(lab)}</text>`;
@@ -244,7 +246,7 @@ const drawAf = () => {
     const v = ex(d), y = T + rh * i + rh / 2, c = v >= 0 ? '#3BBF7A' : '#E5677B';
     g += `<text x="${L - 12}" y="${y + 4.5}" text-anchor="end" ${SANS} font-weight="500" font-size="14" fill="${TX}">${esc(nameOf(d, narrow))}</text>`;
     const a = Math.min(x(0), x(v)), w = Math.max(2, Math.abs(x(v) - x(0)));
-    g += `<rect x="${a}" y="${y - rh * 0.28}" width="${w}" height="${rh * 0.56}" rx="2" fill="${c}" opacity=".85"/>`;
+    g += `<rect class="${v < 0 ? 'neg-bar' : ''}" style="--i:${i}" x="${a}" y="${y - rh * 0.28}" width="${w}" height="${rh * 0.56}" rx="2" fill="${c}" opacity=".85"/>`;
     const lab = pp(v), lw = lab.length * 7.6, inside = v < 0 && x(v) - 8 - lw < L;
     const tx = v >= 0 || inside ? x(v) + 8 : x(v) - 8;
     g += `<text x="${tx}" y="${y + 4.5}" text-anchor="${v >= 0 || inside ? 'start' : 'end'}" ${SANS} font-size="13" font-weight="600" fill="${inside ? '#0B1020' : TX2}">${lab}</text>`;
@@ -285,9 +287,9 @@ const drawSc = () => {
   for (let t = Math.ceil(ylo / 0.5) * 0.5; t <= yhi; t += 0.5) { const tt = +t.toFixed(1); g += `<line x1="${L}" x2="${W - R}" y1="${y(tt)}" y2="${y(tt)}" stroke="${tt === 0 ? TX3 : GRID}"/><text x="${L - 8}" y="${y(tt) + 4}" text-anchor="end" ${MONO} fill="${TX3}">${sg(tt)}${Math.abs(tt * 100)}</text>`; }
   g += `<text x="${(L + W - R) / 2}" y="${H - 6}" text-anchor="middle" ${SANS} font-size="12.5" fill="${TX2}">First-day return from offer price</text>`;
   g += `<text transform="translate(12 ${(T + H - B) / 2}) rotate(-90)" text-anchor="middle" ${SANS} font-size="12.5" fill="${TX2}">Excess return since listing, pp</text>`;
-  for (const d of sc) {
+  for (const [i, d] of sc.entries()) {
     const px = x(d.day1_close_return), py = y(ex(d));
-    g += `<circle cx="${px}" cy="${py}" r="6.5" fill="${BK[d.pricing_bucket]}" stroke="#111829" stroke-width="1.5"/>`;
+    g += `<circle style="--i:${i}" cx="${px}" cy="${py}" r="6.5" fill="${BK[d.pricing_bucket]}" stroke="#111829" stroke-width="1.5"/>`;
     const right = px + 10 + short(d.company).length * 7 < W;
     g += `<text x="${right ? px + 10 : px - 10}" y="${py + 4}" text-anchor="${right ? 'start' : 'end'}" ${SANS} font-size="12.5" fill="${TX2}">${esc(nameOf(d, narrow))}</text>`;
   }
@@ -343,5 +345,6 @@ const spy = () => {
 addEventListener('scroll', spy, {passive: true}); spy();
 }
 </script>
+<script src="motion.js"></script>
 </body>
 </html>

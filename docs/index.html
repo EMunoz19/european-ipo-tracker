@@ -9,6 +9,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver' in window)document.documentElement.classList.add('motion')</script>
+
 <script src="data.js"></script>
 </head>
 <body class="home">
@@ -143,12 +145,12 @@ const draw = () => {
     g += `<text x="${x(tk)}" y="${H - 12}" text-anchor="middle" ${mono} fill="rgba(21,18,28,.6)">${fp(tk, 0)}</text>`;
   }
   g += `<text x="0" y="${y1 + 4}" ${mono} fill="rgba(21,18,28,.75)">First day</text><text x="0" y="${y2 + 4}" ${mono} fill="rgba(21,18,28,.75)">Latest</text>`;
-  for (const d of rows) {
+  for (const [i, d] of rows.entries()) {
     const a = x(d.day1_close_return), b = x(d.aftermarket.latest.stock), up = d.aftermarket.latest.stock >= d.day1_close_return;
-    g += `<line x1="${a}" y1="${y1}" x2="${b}" y2="${y2}" stroke="${up ? '#11804A' : '#B3263E'}" stroke-width="1.3" opacity=".55"/>`;
+    g += `<line class="seg" pathLength="1" style="--i:${i}" x1="${a}" y1="${y1}" x2="${b}" y2="${y2}" stroke="${up ? '#11804A' : '#B3263E'}" stroke-width="1.3" opacity=".55"/>`;
   }
-  for (const d of rows) {
-    g += `<circle cx="${x(d.day1_close_return)}" cy="${y1}" r="4.5" fill="#C9A04E"/><circle cx="${x(d.aftermarket.latest.stock)}" cy="${y2}" r="4.5" fill="#15121C"/>`;
+  for (const [i, d] of rows.entries()) {
+    g += `<circle style="--i:${i}" cx="${x(d.day1_close_return)}" cy="${y1}" r="4.5" fill="#C9A04E"/><circle style="--i:${i + 3}" cx="${x(d.aftermarket.latest.stock)}" cy="${y2}" r="4.5" fill="#15121C"/>`;
     if (d.aftermarket.latest.stock > hi) g += `<text x="${W - 2}" y="${y2 - 12}" text-anchor="end" ${mono} fill="#11804A">${esc(short(d.company))} ${fp(d.aftermarket.latest.stock, 0)} →</text>`;
   }
   svg.innerHTML = g;
@@ -156,5 +158,6 @@ const draw = () => {
 const ro = new ResizeObserver(draw); ro.observe(svg); draw(); addEventListener('load', draw);
 }
 </script>
+<script src="motion.js"></script>
 </body>
 </html>
