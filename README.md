@@ -7,7 +7,9 @@ Pricing outcomes and first-day trading for large European IPOs (2024–2026), wi
 ```
 data/deals.csv              hand-verified deal terms, one row per IPO, with source links
 pipeline/build_dataset.py   computes metrics and writes docs/data.js
-docs/index.html             static website (no build step, no external JS libraries)
+docs/index.html             research note (start page)
+docs/dashboard.html         analytical dashboard
+docs/style.css              shared styles
 docs/data.js                generated dataset loaded by the site
 ```
 

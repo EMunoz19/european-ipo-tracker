@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0B1020">
+<title>Dashboard · European IPO Tracker</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<script src="data.js"></script>
+</head>
+<body class="dash">
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="./">European IPO Tracker</a>
+    <nav class="tabs" aria-label="Sections">
+      <a href="#overview">Summary</a>
+      <a href="#dayone"><span>1</span>Pricing and day one</a>
+      <a href="#aftermarket"><span>2</span>Aftermarket</a>
+      <a href="#analysis"><span>3</span>Cross-section</a>
+      <a href="#deals"><span>4</span>Deal data</a>
+      <a href="#method"><span>5</span>Methodology</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+<section class="sec" id="overview">
+  <div class="label" id="kick">Summary</div>
+  <h1 id="headline">Pricing and aftermarket performance of large European IPOs</h1>
+  <p class="dek" id="dek"></p>
+  <div class="kpis" id="kpis"></div>
+</section>
+
+<section class="sec" id="dayone">
+  <div class="sec-h"><span class="label">Section 1</span><h2>Pricing and first-day trading</h2><p class="finding" id="f1"></p></div>
+  <div class="card">
+    <div class="exh-h"><span class="exh-n">EXHIBIT 2</span><span class="exh-t">First-day return from the offer price, by deal</span></div>
+    <p class="sub">The ring marks the first traded price and the filled dot the first-day close. Colour shows the pricing outcome against the marketed range.</p>
+    <div class="legend" id="legend"></div>
+    <div class="fig" id="figwrap"><svg id="dumb" role="img" aria-label="First-day return by deal"></svg></div>
+    <div class="src">Source: exchange notices, company releases, financial press. First-day closes for deals in conditional dealing may come from Yahoo Finance (see Exhibit 9).</div>
+  </div>
+  <div class="grid2">
+    <div class="card">
+      <div class="exh-h"><span class="exh-n">EXHIBIT 3</span><span class="exh-t">Offer price within the marketed range</span></div>
+      <p class="sub">Position of the final offer price on the bookbuilding range, from low (left) to high (right). Fixed-price offers had no range.</p>
+      <div class="mult" id="mult"></div>
+    </div>
+    <div class="card">
+      <div class="exh-h"><span class="exh-n">EXHIBIT 4</span><span class="exh-t">Mean first-day return by pricing outcome</span></div>
+      <p class="sub">Group sizes are small. A group with one or two deals describes those deals and supports no general conclusion.</p>
+      <div class="bars" id="bars"></div>
+      <p class="note" id="barnote"></p>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="aftermarket">
+  <div class="sec-h"><span class="label">Section 2</span><h2>Aftermarket performance against the local index</h2><p class="finding" id="f2"></p></div>
+  <div class="card">
+    <div class="exh-h"><span class="exh-n">EXHIBIT 5</span><span class="exh-t">Excess return since listing, percentage points</span></div>
+    <p class="sub">Total return from the offer price to the latest close, minus the return of the listing exchange's main index over the same period.</p>
+    <div class="fig" id="afwrap"><svg id="afsvg" role="img" aria-label="Excess return since listing by deal"></svg></div>
+    <div class="src" id="src5"></div>
+  </div>
+  <div class="card">
+    <div class="exh-h"><span class="exh-n">EXHIBIT 6</span><span class="exh-t">Excess return by horizon, percentage points</span></div>
+    <p class="sub">Excess return at 1, 3, 6 and 12 months (21, 63, 126 and 252 trading days after listing). Blank cells are horizons the deal has not reached.</p>
+    <div id="after"></div>
+  </div>
+</section>
+
+<section class="sec" id="analysis">
+  <div class="sec-h"><span class="label">Section 3</span><h2>Cross-sectional analysis</h2><p class="finding" id="f3"></p></div>
+  <div class="card">
+    <div class="exh-h"><span class="exh-n">EXHIBIT 7</span><span class="exh-t">First-day return against excess return since listing</span></div>
+    <div class="stat" id="stat"></div>
+    <div class="fig" id="scwrap" style="min-height:440px"><svg id="scsvg" role="img" aria-label="Scatter of first-day return against excess return since listing"></svg></div>
+    <div class="src">Spearman's ρ is the Pearson correlation of the two variables' ranks, which limits the influence of outliers such as Galderma. Significance uses a two-sided t-test on ρ with n − 2 degrees of freedom.</div>
+  </div>
+  <div class="card">
+    <div class="exh-h"><span class="exh-n">EXHIBIT 8</span><span class="exh-t">Summary statistics by deal characteristic</span></div>
+    <p class="sub">Medians are used throughout because single deals such as Galderma would dominate a mean in a sample this size.</p>
+    <div class="scroll"><table class="tbl" id="sumtbl"></table></div>
+  </div>
+</section>
+
+<section class="sec" id="deals">
+  <div class="sec-h"><span class="label">Section 4</span><h2>Deal data</h2><p class="finding">One row per IPO with terms, outcomes and sources. The offer price and the first-day figure link to the documents used.</p></div>
+  <div class="card">
+    <div class="exh-h"><span class="exh-n">EXHIBIT 9</span><span class="exh-t">Deal terms and outcomes</span></div>
+    <p class="sub">Click a column header to sort. Prices are in the listing currency (GBp is pence). Deal size is in millions of the listing currency.</p>
+    <div class="scroll"><table class="tbl stack" id="tbl"><thead><tr></tr></thead><tbody></tbody></table></div>
+  </div>
+</section>
+
+<section class="sec" id="method">
+  <div class="sec-h"><span class="label">Section 5</span><h2>Methodology and limitations</h2></div>
+  <div class="cols">
+    <div class="card">
+      <h2 style="font-size:20px">Methodology</h2>
+      <ul>
+        <li><b>Universe.</b> Large IPOs on major European exchanges (Frankfurt, SIX, Euronext Amsterdam, BME, London, Stockholm) since 2024, selected by size and coverage. A full census of deals above €250m is in progress.</li>
+        <li><b>Pricing outcome.</b> Range position = (offer − range low) ÷ (range high − range low). A value of 1 is top of range, 0 is bottom, and values between are within range. Deals marketed at a single price are classed as fixed price.</li>
+        <li><b>First-day return.</b> First-day close ÷ offer price − 1. The opening return uses the first traded price.</li>
+        <li><b>Total return.</b> First-day close against the offer price, chained with dividend-adjusted price growth after day one (Yahoo Finance adjusted closes).</li>
+        <li><b>Excess return.</b> Total return minus the benchmark's price return from its close on the trading day before listing, in percentage points. Benchmarks: DAX, SMI, AEX, IBEX 35, FTSE 100 and OMXS30 by exchange.</li>
+        <li><b>Updates.</b> An automated job reruns the pipeline every Monday and republishes this page.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h2 style="font-size:20px">Limitations</h2>
+      <ul>
+        <li><b>Selection bias.</b> The sample favours high-profile deals, which tend to have the best-supported books. Results describe this sample and should not be read as estimates for the European market.</li>
+        <li><b>Sample size.</b> With 11 deals, most group statistics rest on one to five observations and no test has much power.</li>
+        <li><b>Benchmark mismatch.</b> Stock returns include dividends and the indices are price indices, which biases excess returns upward by roughly the index dividend yield.</li>
+        <li><b>Different horizons.</b> "Since listing" covers 10 to 32 months depending on the deal, so earlier listings have had more time to diverge. The fixed horizons in Exhibit 6 control for this.</li>
+        <li><b>Stabilisation.</b> Greenshoe stabilisation can support prices for up to 30 days, which is why one month is the shortest aftermarket horizon.</li>
+        <li><b>Conditional dealing.</b> CVC and Raspberry Pi opened in conditional trading. CVC's first-day close comes from Yahoo Finance.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="card" id="sources" style="margin-top:16px">
+    <h2 style="font-size:20px">Sources</h2>
+    <ol class="srcs" id="srcs"></ol>
+  </div>
+  <footer class="dfoot"><span id="foot"></span><a href="./">← Back to the research note</a></footer>
+</section>
+</main>
+
+<script>
+{
+const D = window.ECM_DATA || {deals: []};
+const deals = D.deals;
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const sg = v => v > 0.00005 ? '+' : v < -0.00005 ? '−' : '';
+const fp = (v, d = 1) => v == null ? '–' : sg(v) + Math.abs(v * 100).toFixed(d) + '%';
+const pp = (v, d = 1) => v == null ? '–' : sg(v) + Math.abs(v * 100).toFixed(d) + ' pp';
+const ab = s => s.replace(/^[+−]/, '');
+const cls = v => v == null ? '' : v > 0.0005 ? 'pos' : v < -0.0005 ? 'neg' : '';
+const short = n => { const s = n.split(' (')[0]; return s.length > 16 ? s.split(' ')[0] : s; };
+const host = u => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch (e) { return 'source'; } };
+const median = a => { const s = a.filter(v => v != null).sort((x, y) => x - y), n = s.length; return n ? (n % 2 ? s[(n - 1) / 2] : (s[n / 2 - 1] + s[n / 2]) / 2) : null; };
+const ranks = a => { const s = a.map((v, i) => [v, i]).sort((x, y) => x[0] - y[0]), r = Array(a.length); s.forEach(([, i], k) => r[i] = k + 1); return r; };
+const pearson = (a, b) => { const m = x => x.reduce((s, v) => s + v, 0) / x.length, ma = m(a), mb = m(b); return a.reduce((s, x, i) => s + (x - ma) * (b[i] - mb), 0) / Math.sqrt(a.reduce((s, x) => s + (x - ma) ** 2, 0) * b.reduce((s, y) => s + (y - mb) ** 2, 0)); };
+const IDX = {'^GDAXI': 'DAX', '^SSMI': 'SMI', '^AEX': 'AEX', '^IBEX': 'IBEX 35', '^FTSE': 'FTSE 100', '^OMX': 'OMXS30'};
+const BK = {'Top of range': '#C9A04E', 'Within range': '#7FC8D6', 'Bottom of range': '#E5677B', 'Fixed price': '#8A93A8'};
+const ORDER = ['Top of range', 'Within range', 'Bottom of range', 'Fixed price'];
+const TX = '#E9ECF2', TX2 = 'rgba(233,236,242,.68)', TX3 = 'rgba(233,236,242,.46)', GRID = 'rgba(255,255,255,.07)';
+const MONO = 'font-family="JetBrains Mono,monospace" font-size="11.5"', SANS = 'font-family="Inter Tight,sans-serif"';
+const ex = d => d.aftermarket?.latest?.excess;
+
+// ---------- summary
+const closed = deals.filter(d => d.day1_close_return != null);
+const med = median(closed.map(d => d.day1_close_return));
+const ranged = deals.filter(d => d.range_position != null);
+const top = ranged.filter(d => d.pricing_bucket === 'Top of range').length;
+const below = closed.filter(d => d.day1_close_return < -0.0005).length;
+const am = deals.filter(d => ex(d) != null);
+const trail = am.filter(d => ex(d) < 0).length, medEx = median(am.map(ex));
+const latest = am[0]?.aftermarket.latest.date;
+if (latest) document.getElementById('kick').textContent = `Summary · prices to ${new Date(latest + 'T00:00:00').toLocaleDateString('en-GB', {day: 'numeric', month: 'long', year: 'numeric'})}`;
+if (am.length && med > 0 && trail > am.length / 2) document.getElementById('headline').textContent = 'First-day gains in large European IPOs have not carried into the aftermarket';
+const fdate = s => new Date(s + 'T00:00:00').toLocaleDateString('en-GB', {day: 'numeric', month: 'short', year: 'numeric'});
+document.getElementById('dek').textContent = `${deals.length} large European IPOs listed between ${fdate(deals.map(d => d.listing_date).sort()[0])} and ${fdate(deals.map(d => d.listing_date).sort().at(-1))}. The median deal closed ${fp(med)} above its offer price on day one.` + (am.length ? ` Since listing, ${trail} of ${am.length} have underperformed their local index on a total-return basis, with a median excess return of ${pp(medEx)}.` : '');
+document.getElementById('kpis').innerHTML = [
+  ['Median first-day return', fp(med), `${closed.length} deals`],
+  ['Priced at top of range', `${top} of ${ranged.length}`, 'deals with a marketed range'],
+  ['Median excess since listing', pp(medEx), 'versus local index'],
+  ['Underperformed the index', am.length ? `${trail} of ${am.length}` : '–', 'since listing']
+].map(([k, v, s]) => `<div class="kpi"><span class="label">${k}</span><b>${v}</b><small>${s}</small></div>`).join('');
+
+// ---------- section 1
+const bk = ORDER.map(b => { const xs = closed.filter(d => d.pricing_bucket === b).map(d => d.day1_close_return); return {b, n: xs.length, m: xs.length ? xs.reduce((s, v) => s + v, 0) / xs.length : null}; }).filter(r => r.n);
+document.getElementById('f1').innerHTML = `<b>${top} of ${ranged.length}</b> deals with a marketed range priced at the top of it, and <b>${closed.length - below} of ${closed.length}</b> closed at or above issue on day one. ${(() => { const bo = closed.filter(d => d.day1_close_return < -0.0005); return bo.length === 1 && bo[0].pricing_bucket === 'Bottom of range' ? 'The only deal to break issue was also the only one priced at the bottom of its range.' : ''; })()}`;
+document.getElementById('legend').innerHTML = ORDER.map(b => `<span><i style="background:${BK[b]}"></i>${b}</span>`).join('') + '<span><i class="ring"></i>First trade</span>';
+const svg = document.getElementById('dumb'), wrap = document.getElementById('figwrap');
+const rows = [...deals].sort((a, b) => (b.day1_close_return ?? b.day1_open_return ?? -9) - (a.day1_close_return ?? a.day1_open_return ?? -9));
+wrap.style.minHeight = (rows.length * 36 + 48) + 'px';
+const nameOf = (d, narrow) => narrow && short(d.company).length > 10 ? short(d.company).split(' ')[0] : short(d.company);
+const draw = () => {
+  const W = svg.clientWidth, H = svg.clientHeight; if (!W) return; const narrow = W < 520;
+  const L = narrow ? 92 : 180, R = 60, T = 10, B = 32;
+  const vals = rows.flatMap(d => [d.day1_close_return, d.day1_open_return]).filter(v => v != null);
+  const lo = Math.min(-0.15, ...vals), hi = Math.max(0.4, ...vals);
+  const x = v => L + (v - lo) / (hi - lo) * (W - L - R);
+  const rh = (H - T - B) / rows.length;
+  let g = '';
+  for (const t of (narrow ? [0, 0.2, 0.4] : [-0.1, 0, 0.1, 0.2, 0.3, 0.4])) {
+    g += `<line x1="${x(t)}" x2="${x(t)}" y1="${T}" y2="${H - B}" stroke="${t === 0 ? TX3 : GRID}"/><text x="${x(t)}" y="${H - 10}" text-anchor="middle" ${MONO} fill="${TX3}">${fp(t, 0)}</text>`;
+  }
+  rows.forEach((d, i) => {
+    const y = T + rh * i + rh / 2, c = BK[d.pricing_bucket];
+    g += `<text x="${L - 12}" y="${y + 4.5}" text-anchor="end" ${SANS} font-weight="500" font-size="14" fill="${TX}">${esc(nameOf(d, narrow))}</text>`;
+    const o = d.day1_open_return, cl = d.day1_close_return;
+    if (o != null && cl != null) g += `<line x1="${x(o)}" x2="${x(cl)}" y1="${y}" y2="${y}" stroke="${c}" stroke-width="2" opacity=".55"/>`;
+    if (o != null) g += `<circle cx="${x(o)}" cy="${y}" r="5" fill="#111829" stroke="${c}" stroke-width="1.8"/>`;
+    if (cl != null) g += `<circle cx="${x(cl)}" cy="${y}" r="6" fill="${c}"/>`;
+    const pts = [o, cl].filter(v => v != null).map(x), lab = cl != null ? fp(cl) : fp(o) + ' open';
+    const right = Math.max(...pts) + 11, left = Math.min(...pts) - 11, room = W - right > lab.length * 7.5;
+    g += `<text x="${room ? right : left}" y="${y + 4.5}" ${SANS} font-size="13.5" font-weight="600" fill="${TX2}" text-anchor="${room ? 'start' : 'end'}" font-variant-numeric="tabular-nums">${esc(lab)}</text>`;
+  });
+  svg.innerHTML = g;
+};
+const ro1 = new ResizeObserver(draw); ro1.observe(svg);
+document.getElementById('mult').innerHTML = [...deals].sort((a, b) => a.listing_date.localeCompare(b.listing_date)).map(d => {
+  const has = d.range_position != null;
+  return `<div><span class="t"><span>${esc(short(d.company))}</span><em>${esc(d.pricing_bucket)}</em></span>
+  ${has ? `<div class="rng"><i style="left:${(d.range_position * 100).toFixed(1)}%"></i></div><small>${esc(d.range_low)}–${esc(d.range_high)} → ${esc(d.offer_price)} ${esc(d.currency)}</small>`
+        : `<div class="rng" style="opacity:.35"></div><small>Fixed at ${esc(d.offer_price)} ${esc(d.currency)}</small>`}</div>`;
+}).join('');
+const bmin = Math.min(-0.15, ...bk.map(r => r.m)), bmax = Math.max(0.3, ...bk.map(r => r.m));
+const bx = v => (v - bmin) / (bmax - bmin) * 100;
+document.getElementById('bars').innerHTML = bk.map(r => {
+  const a = bx(Math.min(0, r.m)), w = Math.abs(bx(r.m) - bx(0));
+  return `<div class="r"><span>${r.b} <span class="note">n = ${r.n}</span></span><div class="trk"><span class="zero" style="left:${bx(0)}%"></span><b style="left:${a}%;width:${w}%;background:${BK[r.b]}"></b></div><span class="v num ${cls(r.m)}">${fp(r.m)}</span></div>`;
+}).join('');
+const nClose = deals.length - closed.length;
+document.getElementById('barnote').textContent = nClose ? `${nClose} deal${nClose > 1 ? 's' : ''} without a first-day close ${nClose > 1 ? 'are' : 'is'} excluded.` : '';
+
+// ---------- section 2
+const best = [...am].sort((a, b) => ex(b) - ex(a))[0], worst = [...am].sort((a, b) => ex(a) - ex(b))[0];
+if (am.length) document.getElementById('f2').innerHTML = `<b>${trail} of ${am.length}</b> deals trail their local index since listing, with a median excess return of <b>${pp(medEx)}</b>. Outcomes are widely dispersed, from ${esc(short(best.company))} at ${pp(ex(best), 0)} to ${esc(short(worst.company))} at ${pp(ex(worst), 0)}.`;
+document.getElementById('src5').textContent = `Source: Yahoo Finance adjusted closes; offer prices from Exhibit 9. Latest close ${latest || '–'}.`;
+const afsvg = document.getElementById('afsvg'), afwrap = document.getElementById('afwrap');
+const arows = [...am].sort((a, b) => ex(b) - ex(a));
+afwrap.style.minHeight = (Math.max(arows.length, 1) * 34 + 44) + 'px';
+const drawAf = () => {
+  const W = afsvg.clientWidth, H = afsvg.clientHeight; if (!W || !arows.length) return; const narrow = W < 520;
+  const L = narrow ? 92 : 180, R = 76, T = 8, B = 30;
+  const vs = arows.map(ex), lo = Math.min(-0.2, ...vs), hi = Math.max(0.2, ...vs);
+  const x = v => L + (v - lo) / (hi - lo) * (W - L - R);
+  const rh = (H - T - B) / arows.length;
+  let g = '';
+  const step = (hi - lo) > 2 ? 1 : 0.5;
+  for (let t = Math.ceil(lo / step) * step; t <= hi + 1e-9; t += step) {
+    const tt = +t.toFixed(2);
+    g += `<line x1="${x(tt)}" x2="${x(tt)}" y1="${T}" y2="${H - B}" stroke="${tt === 0 ? TX3 : GRID}"/><text x="${x(tt)}" y="${H - 8}" text-anchor="middle" ${MONO} fill="${TX3}">${pp(tt, 0)}</text>`;
+  }
+  arows.forEach((d, i) => {
+    const v = ex(d), y = T + rh * i + rh / 2, c = v >= 0 ? '#3BBF7A' : '#E5677B';
+    g += `<text x="${L - 12}" y="${y + 4.5}" text-anchor="end" ${SANS} font-weight="500" font-size="14" fill="${TX}">${esc(nameOf(d, narrow))}</text>`;
+    const a = Math.min(x(0), x(v)), w = Math.max(2, Math.abs(x(v) - x(0)));
+    g += `<rect x="${a}" y="${y - rh * 0.28}" width="${w}" height="${rh * 0.56}" rx="2" fill="${c}" opacity=".85"/>`;
+    const lab = pp(v), lw = lab.length * 7.6, inside = v < 0 && x(v) - 8 - lw < L;
+    const tx = v >= 0 || inside ? x(v) + 8 : x(v) - 8;
+    g += `<text x="${tx}" y="${y + 4.5}" text-anchor="${v >= 0 || inside ? 'start' : 'end'}" ${SANS} font-size="13" font-weight="600" fill="${inside ? '#0B1020' : TX2}">${lab}</text>`;
+  });
+  afsvg.innerHTML = g;
+};
+const ro2 = new ResizeObserver(drawAf); ro2.observe(afsvg);
+const af = document.getElementById('after');
+if (D.has_aftermarket) {
+  const Hs = ['1M', '3M', '6M', '12M'];
+  af.innerHTML = `<div class="scroll"><table class="tbl stack"><thead><tr><th>Company</th><th>Index</th>${Hs.map(h => `<th class="n">${h}</th>`).join('')}<th class="n">Total return since listing</th><th class="n">Excess since listing</th></tr></thead><tbody>` +
+    deals.map(d => { const a = d.aftermarket || {}; return `<tr><td>${esc(d.company)}</td><td>${esc(IDX[a.benchmark_ticker] || a.benchmark_ticker || '–')}</td>${Hs.map(h => `<td class="n ${cls(a[h]?.excess)}">${a[h] ? pp(a[h].excess) : ''}</td>`).join('')}<td class="n ${cls(a.latest?.stock)}">${fp(a.latest?.stock)}</td><td class="n ${cls(a.latest?.excess)}">${pp(a.latest?.excess)}</td></tr>`; }).join('') +
+    `<tr class="tot"><td>Median</td><td></td>${Hs.map(h => { const m = median(deals.map(d => d.aftermarket?.[h]?.excess)); return `<td class="n ${cls(m)}">${m == null ? '' : pp(m)}</td>`; }).join('')}<td class="n">${fp(median(deals.map(d => d.aftermarket?.latest?.stock)))}</td><td class="n">${pp(medEx)}</td></tr></tbody></table></div>`;
+} else af.innerHTML = '<div class="empty">Aftermarket returns appear after the weekly price update has run.</div>';
+
+// ---------- section 3: cross-section
+const sc = am.filter(d => d.day1_close_return != null);
+const n = sc.length;
+const rho = n > 3 ? pearson(ranks(sc.map(d => d.day1_close_return)), ranks(sc.map(ex))) : null;
+const tstat = rho == null ? null : rho * Math.sqrt((n - 2) / Math.max(1e-9, 1 - rho * rho));
+const tcrit = 1.96 + 2.5 / Math.max(1, n - 2), sig = tstat != null && Math.abs(tstat) > tcrit;
+const r = n > 3 ? pearson(sc.map(d => d.day1_close_return), sc.map(ex)) : null;
+document.getElementById('stat').innerHTML = [
+  ['Spearman ρ', rho == null ? '–' : rho.toFixed(2), 'rank correlation'],
+  ['t-statistic', tstat == null ? '–' : tstat.toFixed(2), `${n - 2} d.f., 5% critical value ≈ ${tcrit.toFixed(2)}`],
+  ['Pearson r', r == null ? '–' : r.toFixed(2), 'linear correlation, sensitive to outliers']
+].map(([k, v, s]) => `<div><span class="label">${k}</span><b class="num">${v}</b><small>${s}</small></div>`).join('');
+if (rho != null) document.getElementById('f3').innerHTML = `The rank correlation between first-day return and excess return since listing is <b>ρ = ${rho.toFixed(2)}</b> (n = ${n}), ${sig ? 'statistically significant at the 5% level.' : '<b>not statistically significant</b> at the 5% level. In this sample the first day has been a weak guide to later relative performance.'}`;
+const scsvg = document.getElementById('scsvg');
+const drawSc = () => {
+  const W = scsvg.clientWidth, H = scsvg.clientHeight; if (!W || !n) return; const narrow = W < 520;
+  const L = 58, R = narrow ? 16 : 120, T = 16, B = 44;
+  const xs = sc.map(d => d.day1_close_return), ys = sc.map(ex);
+  const xlo = Math.min(-0.15, ...xs) - 0.03, xhi = Math.max(0.4, ...xs) + 0.02, ylo = Math.min(-1.2, ...ys) - 0.05, yhi = Math.max(0.5, ...ys) + 0.1;
+  const x = v => L + (v - xlo) / (xhi - xlo) * (W - L - R), y = v => T + (yhi - v) / (yhi - ylo) * (H - T - B);
+  let g = '';
+  for (const t of [-0.1, 0, 0.1, 0.2, 0.3, 0.4].filter(t => !narrow || [0, 0.2, 0.4].includes(t))) g += `<line x1="${x(t)}" x2="${x(t)}" y1="${T}" y2="${H - B}" stroke="${t === 0 ? TX3 : GRID}"/><text x="${x(t)}" y="${H - B + 18}" text-anchor="middle" ${MONO} fill="${TX3}">${fp(t, 0)}</text>`;
+  for (let t = Math.ceil(ylo / 0.5) * 0.5; t <= yhi; t += 0.5) { const tt = +t.toFixed(1); g += `<line x1="${L}" x2="${W - R}" y1="${y(tt)}" y2="${y(tt)}" stroke="${tt === 0 ? TX3 : GRID}"/><text x="${L - 8}" y="${y(tt) + 4}" text-anchor="end" ${MONO} fill="${TX3}">${sg(tt)}${Math.abs(tt * 100)}</text>`; }
+  g += `<text x="${(L + W - R) / 2}" y="${H - 6}" text-anchor="middle" ${SANS} font-size="12.5" fill="${TX2}">First-day return from offer price</text>`;
+  g += `<text transform="translate(12 ${(T + H - B) / 2}) rotate(-90)" text-anchor="middle" ${SANS} font-size="12.5" fill="${TX2}">Excess return since listing, pp</text>`;
+  for (const d of sc) {
+    const px = x(d.day1_close_return), py = y(ex(d));
+    g += `<circle cx="${px}" cy="${py}" r="6.5" fill="${BK[d.pricing_bucket]}" stroke="#111829" stroke-width="1.5"/>`;
+    const right = px + 10 + short(d.company).length * 7 < W;
+    g += `<text x="${right ? px + 10 : px - 10}" y="${py + 4}" text-anchor="${right ? 'start' : 'end'}" ${SANS} font-size="12.5" fill="${TX2}">${esc(nameOf(d, narrow))}</text>`;
+  }
+  scsvg.innerHTML = g;
+};
+const ro3 = new ResizeObserver(drawSc); ro3.observe(scsvg);
+
+const groups = [['All deals', null, deals]];
+for (const b of ORDER) { const g = deals.filter(d => d.pricing_bucket === b); if (g.length) groups.push([b, 'Pricing outcome', g]); }
+for (const b of ['PE-backed', 'Family', 'Other']) { const g = deals.filter(d => d.backing === b); if (g.length) groups.push([b === 'Other' ? 'Other sellers' : b === 'Family' ? 'Family-owned' : b, 'Seller', g]); }
+let lastG = '';
+document.getElementById('sumtbl').innerHTML = `<thead><tr><th>Group</th><th class="n">Deals</th><th class="n">Median day one</th><th class="n">Median 6M excess</th><th class="n">Median excess since listing</th><th class="n">Beat the index</th></tr></thead><tbody>` +
+  groups.map(([name, grp, g]) => {
+    const hd = grp && grp !== lastG ? `<tr class="grp"><td colspan="6">${grp}</td></tr>` : ''; if (grp) lastG = grp;
+    const e = g.map(ex).filter(v => v != null), m1 = median(g.map(d => d.day1_close_return)), m6 = median(g.map(d => d.aftermarket?.['6M']?.excess)), me = median(e);
+    return hd + `<tr class="${grp ? '' : 'tot'}"><td>${esc(name)}</td><td class="n">${g.length}</td><td class="n ${cls(m1)}">${fp(m1)}</td><td class="n ${cls(m6)}">${pp(m6)}</td><td class="n ${cls(me)}">${pp(me)}</td><td class="n">${e.filter(v => v > 0).length} of ${e.length}</td></tr>`;
+  }).join('') + '</tbody>';
+
+// ---------- section 4: deal table
+const COLS = [
+  ['company', 'Company', d => esc(d.company) + `<span class="note">${esc(d.sector)}</span>`],
+  ['listing_date', 'Listed', d => `<span style="white-space:nowrap">${esc(d.listing_date)}</span><span class="note">${esc(d.exchange)}</span>`],
+  ['backing', 'Seller', d => esc(d.backing) + (d.sponsor ? `<span class="note">${esc(d.sponsor)}</span>` : '')],
+  ['range_low', 'Range', d => d.range_low == null ? 'Fixed' : `${esc(d.range_low)}–${esc(d.range_high)}`, 'n'],
+  ['offer_price', 'Offer', d => `<a href="${esc(d.source_pricing)}">${esc(d.offer_price)}</a> ${esc(d.currency)}`, 'n'],
+  ['pricing_bucket', 'Pricing outcome', d => esc(d.pricing_bucket)],
+  ['deal_size_m', 'Size (m)', d => esc(Number(d.deal_size_m).toLocaleString('en-GB')) + `<span class="note">${esc(d.deal_size_note)}</span>`, 'n'],
+  ['day1_open_return', 'Open', d => `<span class="${cls(d.day1_open_return)}">${fp(d.day1_open_return)}</span>`, 'n'],
+  ['day1_close_return', 'Day one', d => `<a class="${cls(d.day1_close_return)}" href="${esc(d.source_day1)}">${fp(d.day1_close_return)}</a>`, 'n'],
+  ['since', 'Excess since listing', d => `<span class="${cls(ex(d))}">${pp(ex(d))}</span>`, 'n']
+];
+const val = (d, k) => k === 'since' ? ex(d) : d[k];
+let sortK = 'listing_date', sortD = 1;
+const tbl = document.getElementById('tbl');
+const renderT = () => {
+  tbl.tHead.rows[0].innerHTML = COLS.map(([k, l, , c]) => `<th class="${c || ''}" aria-sort="${k === sortK ? (sortD > 0 ? 'ascending' : 'descending') : 'none'}"><button data-k="${k}">${l}${k === sortK ? (sortD > 0 ? ' ↑' : ' ↓') : ''}</button></th>`).join('');
+  const s = [...deals].sort((a, b) => { const A = val(a, sortK), B = val(b, sortK); if (A == null) return 1; if (B == null) return -1; return (A > B ? 1 : A < B ? -1 : 0) * sortD; });
+  tbl.tBodies[0].innerHTML = s.map(d => '<tr>' + COLS.map(([, , f, c]) => `<td class="${c || ''}">${f(d)}</td>`).join('') + '</tr>').join('');
+};
+tbl.tHead.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const k = b.dataset.k; sortD = k === sortK ? -sortD : 1; sortK = k; renderT(); });
+renderT();
+
+// ---------- sources, footer, section tracking
+document.getElementById('srcs').innerHTML = deals.map(d => `<li>${esc(d.company)}: <a href="${esc(d.source_pricing)}">${esc(host(d.source_pricing))}</a> (pricing), <a href="${esc(d.source_day1)}">${esc(host(d.source_day1))}</a> (first day)</li>`).join('') + '<li>Market prices and index levels: Yahoo Finance, refreshed weekly.</li>';
+document.getElementById('foot').textContent = `Enrique Munoz Porras · data generated ${D.generated || '–'} · for research and education only, not investment advice`;
+const links = [...document.querySelectorAll('.tabs a')], secs = links.map(a => document.querySelector(a.getAttribute('href')));
+const spy = () => {
+  let cur = secs[0];
+  for (const s of secs) if (s && s.getBoundingClientRect().top < 140) cur = s;
+  if (innerHeight + scrollY >= document.body.scrollHeight - 4) cur = secs.at(-1);
+  links.forEach((a, i) => { const on = secs[i] === cur; a.classList.toggle('on', on); on ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'); });
+};
+addEventListener('scroll', spy, {passive: true}); spy();
+}
+</script>
+</body>
+</html>

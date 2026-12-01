@@ -3,263 +3,157 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#F3EFE8">
 <title>European IPO Tracker</title>
+<meta name="description" content="Pricing, first-day trading and aftermarket performance of large European IPOs since 2024, measured against each listing's local index.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700&family=Red+Hat+Text:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-/* VOICE: graphics desk of a financial paper; the finding leads, numbers are sourced.
-   IDEA: an ECM league-table page crossed with a bookrunner's pricing memo.
-   PICTURE: one row per deal on a shared day-one return axis, open to close.
-   COLOUR and TYPE: oxford blue band, white panels, magenta for the result; Red Hat Display/Text.
-   LAYOUT: title band with key figures, the deal chart, pricing small multiples, table, method. */
-:root{color-scheme:light dark;
---bg:light-dark(#f4f6fb,#070f26);--panel:light-dark(#ffffff,#0e1c40);--ink:light-dark(#0b1f4b,#e8edf8);
---mute:light-dark(#5a6a8c,#9fb0d4);--line:light-dark(#dfe5f1,#22325c);--band:#0b1f4b;--acc:#e0115f;
---top:light-dark(#0b1f4b,#8fb4ff);--mid:#6f86c0;--bot:#e0115f;--fix:light-dark(#9aa7c4,#62739c)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Red Hat Display",system-ui,sans-serif;line-height:1.08;text-wrap:balance;margin:0}
-h1{font-size:clamp(30px,4.4vw,48px);font-weight:700;max-width:22ch}
-h2{font-size:26px;font-weight:700;margin-bottom:6px}
-a{color:inherit}
-.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
-.wrap{max-width:1240px;margin:0 auto}
-header.band{background:var(--band);color:#fff;padding-bottom:clamp(80px,9vw,120px)}
-header .kicker{color:#b8c6ea;font-size:15px;margin-bottom:14px}
-header p.dek{color:#d6def3;max-width:62ch;margin:16px 0 0}
-.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:28px}
-.kpi{border-top:1px solid #3a4f86;padding-top:10px}
-.kpi b{display:block;font:700 clamp(26px,3.4vw,36px)/1.1 "Red Hat Display",sans-serif;white-space:nowrap}
-.kpi b.hot{color:#ff5c93}
-.kpi span{color:#b8c6ea;font-size:14px}
-.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:clamp(16px,2.4vw,28px)}
-.lift{margin-top:calc(-1 * clamp(64px,7vw,96px))}
-.sub{color:var(--mute);margin:0 0 16px;max-width:70ch}
-.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:14px;color:var(--mute);margin-bottom:8px}
-.legend i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;vertical-align:-1px}
-.legend i.ring{background:none;border:2px solid var(--mute)}
-.fig{position:relative;min-height:440px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
-.grid2{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px;margin-top:20px}
-.mult{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
-.mult div{font-size:14px}.mult .t{font-weight:600;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:4px 6px}
-.rng{position:relative;height:10px;background:var(--line);border-radius:5px;margin:8px 0 4px}
-.rng i{position:absolute;top:-4px;width:4px;height:18px;border-radius:2px;margin-left:-2px;background:var(--acc)}
-.mult small{color:var(--mute)}
-.bars .r{display:grid;grid-template-columns:9.5em minmax(0,1fr) 4.5em;gap:10px;align-items:center;margin:12px 0;font-size:15px}
-.bars .trk{position:relative;height:22px}
-.bars .trk .zero{position:absolute;top:-4px;bottom:-4px;width:1px;background:var(--mute)}
-.bars .trk b{position:absolute;top:0;height:100%;border-radius:3px}
-.bars .v{text-align:right;font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
-.note{font-size:14px;color:var(--mute)}
-table{width:100%;border-collapse:collapse;font-size:15px}
-th,td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
-th{font-weight:600;color:var(--mute);font-size:14px;white-space:nowrap}
-th button{all:unset;cursor:pointer;min-height:28px}th button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
-td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
-.pos{color:light-dark(#0a7d4f,#4fd39a)}.neg{color:var(--acc)}
-.pill{font-size:13px;padding:2px 8px;border-radius:20px;border:1px solid var(--line);white-space:nowrap}
-.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
-.cols p,.cols li{max-width:68ch}
-.empty{border:1px dashed var(--line);border-radius:8px;padding:18px}
-code{font-size:14px;background:var(--line);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
-footer{color:var(--mute);font-size:14px}
-pre,.scroll{overflow-x:auto}
-@media(max-width:900px){.grid2,.cols{grid-template-columns:minmax(0,1fr)}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mute)}.stack td:empty{display:none}.bars .r{grid-template-columns:7em minmax(0,1fr) 4em}}
-</style>
-<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
 <script src="data.js"></script>
 </head>
-<body>
-<header class="band"><div class="wrap">
-  <div class="kicker">European IPO Tracker · equity capital markets research</div>
-  <h1 id="headline">Of Europe's large IPOs since 2024, the only one to close below issue on day one was priced at the bottom of its range</h1>
-  <p class="dek">Pricing decisions and first-day trading for large European IPOs from March 2024 to January 2026: where each deal priced within its marketed range, where it opened and where it closed. Built from exchange notices, company releases and financial press, with each figure linked to its source.</p>
-  <div class="kpis" id="kpis"></div>
+<body class="home">
+<header class="hm-bar"><div class="hm-bar-in">
+  <a class="hm-brand" href="./">European IPO Tracker</a>
+  <nav class="hm-links" aria-label="Site">
+    <a href="dashboard.html">Dashboard</a>
+    <a href="dashboard.html#method">Methodology</a>
+    <a href="https://github.com/EMunoz19/european-ipo-tracker">Data and code</a>
+    <a href="#about">About</a>
+  </nav>
 </div></header>
 
 <main>
-<section class="band" style="padding-top:0"><div class="wrap">
-  <div class="panel lift">
-    <h2>Day-one return from the offer price</h2>
-    <p class="sub">Each row is one deal. The ring is the first traded price and the filled dot is the first-day close. Colour shows where the deal priced against its marketed range.</p>
-    <div class="legend" id="legend"></div>
-    <div class="fig" id="figwrap"><svg id="dumb" role="img" aria-label="Day-one return by deal"></svg></div>
-  </div>
+<section class="hm-in hm-head">
+  <div class="label" id="kick">Research note · Equity capital markets</div>
+  <h1 id="h1">Pricing and aftermarket performance of large European IPOs, 2024–2026</h1>
+  <p class="hm-abs" id="abs">This note tracks large European IPOs from pricing to the latest close: where each deal priced within its marketed range, how it traded on its first day, and how it has performed since listing against the main index of its exchange.</p>
+  <div class="hm-meta" id="meta"></div>
+</section>
 
-  <div class="grid2">
-    <div class="panel">
-      <h2>Where each deal priced in its range</h2>
-      <p class="sub">The marker shows the offer price on the bookbuilding range, from the low end on the left to the high end on the right. Fixed-price offers had no range.</p>
-      <div class="mult" id="mult"></div>
+<section class="hm-in hm-sec">
+  <h2>Key findings</h2>
+  <ol class="kf" id="kf"></ol>
+</section>
+
+<section class="hm-in hm-sec">
+  <div class="exh">
+    <div class="exh-h"><span class="exh-n">EXHIBIT 1</span><span class="exh-t">Return from the offer price: first-day close against latest close</span></div>
+    <div style="color:var(--dimk);font-size:13px;display:flex;gap:6px 16px;flex-wrap:wrap;margin-top:6px">
+      <span><i style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#C9A04E;margin-right:6px"></i>First-day close</span>
+      <span><i style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#15121C;margin-right:6px"></i>Latest close, total return</span>
+      <span><i style="display:inline-block;width:14px;height:2px;background:#11804A;vertical-align:3px;margin-right:6px"></i>Gained since day one</span>
+      <span><i style="display:inline-block;width:14px;height:2px;background:#B3263E;vertical-align:3px;margin-right:6px"></i>Lost since day one</span>
     </div>
-    <div class="panel">
-      <h2>Average day-one close by pricing outcome</h2>
-      <p class="sub">Mean first-day return for each group. The groups are small, so read each one as a single deal or a handful of deals.</p>
-      <div class="bars" id="bars"></div>
-      <p class="note" id="barnote"></p>
+    <div class="hm-pic"><svg id="pic" role="img" aria-label="Each deal's first-day return joined to its return since listing"></svg></div>
+    <div class="src" id="src1"></div>
+  </div>
+  <div class="hm-cta">
+    <a class="btn btn-ink" href="dashboard.html">Open the dashboard →</a>
+    <a class="btn btn-line" href="dashboard.html#method">Methodology</a>
+  </div>
+</section>
+
+<section class="hm-in hm-sec" id="about">
+  <div class="hm-about">
+    <div>
+      <div class="label">About the author</div>
+      <h2 style="margin-top:8px">Enrique Munoz Porras</h2>
+    </div>
+    <div>
+      <p>Fourth-year student on the Business Analytics and International Relations double degree at Universidad Pontificia Comillas (ICADE), Madrid.</p>
+      <p>This project studies how European IPOs are priced and how that pricing holds up in the aftermarket. It asks whether first-day performance, the most visible measure of a deal's success, says anything about the returns investors earn afterwards.</p>
+      <ul>
+        <li>Deal terms are collected by hand from exchange notices, company releases and financial press. Every price links to its source.</li>
+        <li>A Python pipeline computes range position, first-day returns and total returns from the offer price against each listing's local index.</li>
+        <li>An automated job refreshes market prices every Monday.</li>
+      </ul>
+      <div class="hm-cta" style="margin-top:6px">
+        <a class="btn btn-line" href="https://github.com/EMunoz19/european-ipo-tracker">Code on GitHub</a>
+        <a class="btn btn-line" href="https://www.linkedin.com/in/enrique-mu%C3%B1oz-porras/">LinkedIn</a>
+      </div>
     </div>
   </div>
-</div></section>
-
-<section class="band" style="padding-top:0"><div class="wrap"><div class="panel">
-  <h2>Deal table</h2>
-  <p class="sub">Click a column header to sort. Prices are in the listing currency (GBp means pence). Deal size is in millions of the listing currency.</p>
-  <div class="scroll"><table class="stack" id="tbl"><thead><tr></tr></thead><tbody></tbody></table></div>
-</div></div></section>
-
-<section class="band" style="padding-top:0"><div class="wrap"><div class="panel">
-  <h2>Aftermarket performance against the local index</h2>
-  <p class="sub">Return from the offer price at 1, 3, 6 and 12 months (21, 63, 126 and 252 trading days), minus the local benchmark's return over the same period.</p>
-  <div id="after"></div>
-</div></div></section>
-
-<section class="band" style="padding-top:0"><div class="wrap"><div class="panel cols">
-  <div>
-    <h2>Methodology</h2>
-    <ul>
-      <li><b>Universe.</b> This version covers large IPOs on major European exchanges (Frankfurt, SIX, Euronext Amsterdam, BME, London, Stockholm) from 2024 to 2026, chosen by size and coverage in the press. A full census is the next step.</li>
-      <li><b>Pricing outcome.</b> The range position is (offer − range low) ÷ (range high − range low). A position of 1 is top of range, 0 is bottom of range, and anything between is within range. Deals that were marketed at a single price are listed as fixed price.</li>
-      <li><b>Day-one return.</b> First-day close ÷ offer price − 1. The opening return uses the first traded price. Both figures are measured from the price investors paid in the book.</li>
-      <li><b>Aftermarket.</b> The stock's return is measured from the offer price. The benchmark's return runs from its close on the trading day before listing. Excess return is the difference between the two. Prices are adjusted closes from Yahoo Finance; the benchmarks are price indices.</li>
-    </ul>
-  </div>
-  <div>
-    <h2>Limitations</h2>
-    <ul>
-      <li><b>Selection bias.</b> The sample is skewed towards high-profile deals, which tend to be the better-supported books. The bucket averages describe this sample and do not represent the European IPO market as a whole.</li>
-      <li><b>Small sample.</b> The bottom-of-range and within-range groups have one deal each, so they show individual outcomes. Drawing a statistical result from them would be wrong.</li>
-      <li><b>Conditional dealing.</b> CVC and Raspberry Pi began in conditional or when-issued trading. For CVC no reliable official close was found, so its row shows only the open.</li>
-      <li><b>Stabilisation.</b> Greenshoe stabilisation can support prices for up to 30 days after listing, which flatters short-horizon returns. This is why 1M is the shortest aftermarket horizon.</li>
-      <li><b>Benchmarks.</b> Price indices leave out dividends while the adjusted stock prices include them, which tilts excess returns slightly towards the stocks.</li>
-    </ul>
-  </div>
-</div></div></section>
-
-<section class="band" style="padding-top:0"><div class="wrap">
-  <h2 style="font-size:20px">Sources</h2>
-  <p class="note">Every price in the table links to the source used: one for the pricing terms and one for the first-day trade.</p>
-  <ol class="note" id="srcs"></ol>
-  <footer><p id="foot"></p></footer>
-</div></section>
+</section>
 </main>
+
+<footer class="hm-foot"><div class="hm-in">
+  <span>© Enrique Munoz Porras. For research and education only. Not investment advice.</span>
+  <a href="https://github.com/EMunoz19">github.com/EMunoz19</a>
+</div></footer>
 
 <script>
 {
-const D = (window.ECM_DATA || {deals: []});
+const D = window.ECM_DATA || {deals: []};
 const deals = D.deals;
-const short = n => { const s = n.split(' (')[0]; return s.length > 16 ? s.split(' ')[0] : s; };
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const fp = (v, d = 1) => v == null ? '–' : (v > 0 ? '+' : '') + (v * 100).toFixed(d) + '%';
-const cls = v => v == null ? '' : v > 0.0005 ? 'pos' : v < -0.0005 ? 'neg' : '';
-const BK = {'Top of range': 'var(--top)', 'Within range': 'var(--mid)', 'Bottom of range': 'var(--bot)', 'Fixed price': 'var(--fix)'};
-const ORDER = ['Top of range', 'Within range', 'Bottom of range', 'Fixed price'];
-const host = u => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch (e) { return 'source'; } };
+const sg = v => v > 0 ? '+' : v < 0 ? '−' : '';
+const fp = (v, d = 1) => v == null ? '–' : sg(v) + Math.abs(v * 100).toFixed(d) + '%';
+const pp = (v, d = 0) => v == null ? '–' : sg(v) + Math.abs(v * 100).toFixed(d) + ' pp';
+const ab = s => s.replace(/^[+−]/, '');
+const short = n => { const s = n.split(' (')[0]; return s.length > 16 ? s.split(' ')[0] : s; };
+const IDX = {'^GDAXI': 'DAX', '^SSMI': 'SMI', '^AEX': 'AEX', '^IBEX': 'IBEX 35', '^FTSE': 'FTSE 100', '^OMX': 'OMXS30'};
+const median = a => { const s = [...a].sort((x, y) => x - y), n = s.length; return n ? (n % 2 ? s[(n - 1) / 2] : (s[n / 2 - 1] + s[n / 2]) / 2) : null; };
+const ranks = a => { const s = a.map((v, i) => [v, i]).sort((x, y) => x[0] - y[0]), r = Array(a.length); s.forEach(([, i], k) => r[i] = k + 1); return r; };
+const pearson = (a, b) => { const m = x => x.reduce((s, v) => s + v, 0) / x.length, ma = m(a), mb = m(b); return a.reduce((s, x, i) => s + (x - ma) * (b[i] - mb), 0) / Math.sqrt(a.reduce((s, x) => s + (x - ma) ** 2, 0) * b.reduce((s, y) => s + (y - mb) ** 2, 0)); };
+const mon = s => new Date(s + 'T00:00:00').toLocaleDateString('en-GB', {month: 'short', year: 'numeric'});
 
-// KPIs
-const closed = deals.filter(d => d.day1_close_return != null);
-const rets = closed.map(d => d.day1_close_return).sort((a, b) => a - b);
-const med = rets.length ? (rets.length % 2 ? rets[(rets.length - 1) / 2] : (rets[rets.length / 2 - 1] + rets[rets.length / 2]) / 2) : null;
-const ranged = deals.filter(d => d.range_position != null);
-const top = ranged.filter(d => d.pricing_bucket === 'Top of range').length;
-const below = closed.filter(d => d.day1_close_return < -0.0005).length;
-document.getElementById('kpis').innerHTML = [
-  [deals.length, 'deals tracked'],
-  [fp(med), 'median day-one close', 'hot'],
-  [top + ' of ' + ranged.length, 'ranged deals priced at the top'],
-  [below + ' of ' + closed.length, 'closed below the offer price on day one']
-].map(([v, l, c]) => `<div class="kpi"><b class="${c || ''}">${esc(v)}</b><span>${esc(l)}</span></div>`).join('');
+const d1 = deals.map(d => d.day1_close_return).filter(v => v != null);
+const med = median(d1), atOrAbove = d1.filter(v => v >= -0.0005).length;
+const am = deals.filter(d => d.day1_close_return != null && d.aftermarket?.latest?.excess != null);
+const ex = am.map(d => d.aftermarket.latest.excess), trail = ex.filter(v => v < 0).length, medEx = median(ex);
+const n = am.length;
+const rho = n > 3 ? pearson(ranks(am.map(d => d.day1_close_return)), ranks(ex)) : null;
+const tstat = rho == null ? 0 : Math.abs(rho) * Math.sqrt((n - 2) / Math.max(1e-9, 1 - rho * rho));
+const sig = tstat > 1.96 + 2.5 / Math.max(1, n - 2);  // approx. two-sided 5% critical t
+const latest = deals.find(d => d.aftermarket?.latest)?.aftermarket.latest.date;
+const dates = deals.map(d => d.listing_date).sort();
+const exch = new Set(deals.map(d => d.exchange)).size;
 
-document.getElementById('legend').innerHTML = ORDER.map(b => `<span><i style="background:${BK[b]}"></i>${b}</span>`).join('') + '<span><i class="ring"></i>first trade</span>';
+if (latest) document.getElementById('kick').textContent = `Research note · Equity capital markets · Prices to ${new Date(latest + 'T00:00:00').toLocaleDateString('en-GB', {day: 'numeric', month: 'long', year: 'numeric'})}`;
+if (n && med > 0 && trail > n / 2) document.getElementById('h1').textContent = `Large European IPOs, ${dates[0].slice(0, 4)}–${dates.at(-1).slice(0, 4)}: first-day gains have not carried into the aftermarket`;
+if (n) document.getElementById('abs').textContent = `This note tracks ${deals.length} large European IPOs from pricing to the latest close. The median deal closed ${fp(med)} above its offer price on its first day. On a total-return basis from the offer price, ${trail} of ${n} now trail the main index of their exchange, with a median shortfall of ${ab(pp(medEx))}. First-day performance and later returns are only loosely related in this sample.`;
+document.getElementById('meta').innerHTML = [
+  ['Coverage', `${deals.length} IPOs`], ['Exchanges', `${exch} European venues`],
+  ['Listing period', `${mon(dates[0])} – ${mon(dates.at(-1))}`], ['Benchmark', 'Local main index']
+].map(([k, v]) => `<div><span class="label">${k}</span><b>${v}</b></div>`).join('');
 
-// Dumbbell chart
-const svg = document.getElementById('dumb'), wrap = document.getElementById('figwrap');
-const rows = [...deals].sort((a, b) => (b.day1_close_return ?? b.day1_open_return ?? -9) - (a.day1_close_return ?? a.day1_open_return ?? -9));
-wrap.style.minHeight = (rows.length * 38 + 50) + 'px';
+const K = [];
+K.push({v: fp(med), c: med > 0 ? 'up' : 'dn', p: `Median first-day return from the offer price across ${d1.length} deals. ${atOrAbove} of ${d1.length} closed at or above issue.`});
+if (n) K.push({v: `${trail} of ${n}`, c: 'dn', p: `deals trail their local index since listing, on a total-return basis from the offer price. The median excess return is ${pp(medEx)}.`});
+if (rho != null) K.push({v: `ρ = ${rho.toFixed(2)}`, c: '', p: `Spearman rank correlation between first-day return and excess return since listing (n = ${n}). ${sig ? 'Statistically significant at the 5% level.' : 'Positive but not statistically significant at the 5% level: in this sample a strong debut has been a weak guide to later performance.'}`});
+const bot = deals.filter(d => d.pricing_bucket === 'Bottom of range');
+if (bot.length === 1 && bot[0].aftermarket?.latest?.excess != null) {
+  const b = bot[0];
+  K.push({v: pp(b.aftermarket.latest.excess), c: 'dn', p: `${esc(short(b.company))}, the only deal priced at the bottom of its range, closed ${ab(fp(b.day1_close_return))} below issue on day one and has underperformed the ${IDX[b.aftermarket.benchmark_ticker] || 'local index'} by ${ab(pp(b.aftermarket.latest.excess))} since.`});
+}
+document.getElementById('kf').innerHTML = K.map(k => `<li><b class="${k.c}">${k.v}</b><p>${k.p}</p></li>`).join('');
+document.getElementById('src1').textContent = `Source: exchange notices, company releases and financial press for deal terms; Yahoo Finance for market prices, latest close ${latest || '–'}. Returns above +100% are drawn at the right edge and labelled.`;
+
+// Exhibit 1
+const svg = document.getElementById('pic');
+const rows = deals.filter(d => d.day1_close_return != null && d.aftermarket?.latest?.stock != null);
 const draw = () => {
-  const W = svg.clientWidth, H = svg.clientHeight, narrow = W < 520;
-  const L = narrow ? 104 : 190, R = 56, T = 14, B = 34;
-  const vals = rows.flatMap(d => [d.day1_close_return, d.day1_open_return]).filter(v => v != null);
-  const lo = Math.min(-0.15, ...vals), hi = Math.max(0.4, ...vals);
-  const x = v => L + (v - lo) / (hi - lo) * (W - L - R);
-  const rh = (H - T - B) / rows.length;
+  const W = svg.clientWidth, H = svg.clientHeight; if (!W) return; const narrow = W < 520;
+  const L = narrow ? 70 : 96, R = 14, y1 = 30, y2 = H - 40, lo = -0.8, hi = 1.0;
+  const x = v => L + (Math.max(lo, Math.min(hi, v)) - lo) / (hi - lo) * (W - L - R);
+  const mono = 'font-family="JetBrains Mono,monospace" font-size="11"';
   let g = '';
-  const ticks = narrow ? [0, 0.2, 0.4] : [-0.1, 0, 0.1, 0.2, 0.3, 0.4];
-  for (const t of ticks) {
-    g += `<line x1="${x(t)}" x2="${x(t)}" y1="${T}" y2="${H - B}" stroke="${t === 0 ? 'var(--mute)' : 'var(--line)'}" stroke-width="1"/>`;
-    g += `<text x="${x(t)}" y="${H - 12}" text-anchor="middle" font-size="13" fill="var(--mute)">${t > 0 ? '+' : ''}${Math.round(t * 100)}%</text>`;
+  for (const tk of (narrow ? [-0.5, 0, 0.5, 1] : [-0.75, -0.5, -0.25, 0, 0.25, 0.5, 0.75, 1])) {
+    g += `<line x1="${x(tk)}" x2="${x(tk)}" y1="${y1 - 12}" y2="${y2 + 8}" stroke="${tk === 0 ? 'rgba(21,18,28,.45)' : 'rgba(21,18,28,.08)'}"/>`;
+    g += `<text x="${x(tk)}" y="${H - 12}" text-anchor="middle" ${mono} fill="rgba(21,18,28,.6)">${fp(tk, 0)}</text>`;
   }
-  rows.forEach((d, i) => {
-    const y = T + rh * i + rh / 2, c = BK[d.pricing_bucket];
-    const name = narrow && short(d.company).length > 10 ? short(d.company).split(' ')[0] : short(d.company);
-    g += `<text x="${L - 12}" y="${y + 4}" text-anchor="end" font-size="14" fill="var(--ink)">${esc(name)}</text>`;
-    const o = d.day1_open_return, cl = d.day1_close_return;
-    if (o != null && cl != null) g += `<line x1="${x(o)}" x2="${x(cl)}" y1="${y}" y2="${y}" stroke="${c}" stroke-width="2.5" opacity=".45"/>`;
-    if (o != null) g += `<circle cx="${x(o)}" cy="${y}" r="5.5" fill="var(--panel)" stroke="${c}" stroke-width="2"/>`;
-    if (cl != null) g += `<circle cx="${x(cl)}" cy="${y}" r="7" fill="${c}"/>`;
-    const pts = [o, cl].filter(v => v != null).map(x), lab = cl != null ? fp(cl) : fp(o) + ' open';
-    const right = Math.max(...pts) + 12, left = Math.min(...pts) - 12, room = W - right > lab.length * 7.5;
-    g += `<text x="${room ? right : left}" y="${y + 4}" font-size="13" font-weight="600" fill="var(--ink)" text-anchor="${room ? 'start' : 'end'}">${esc(lab)}</text>`;
-  });
+  g += `<text x="0" y="${y1 + 4}" ${mono} fill="rgba(21,18,28,.75)">First day</text><text x="0" y="${y2 + 4}" ${mono} fill="rgba(21,18,28,.75)">Latest</text>`;
+  for (const d of rows) {
+    const a = x(d.day1_close_return), b = x(d.aftermarket.latest.stock), up = d.aftermarket.latest.stock >= d.day1_close_return;
+    g += `<line x1="${a}" y1="${y1}" x2="${b}" y2="${y2}" stroke="${up ? '#11804A' : '#B3263E'}" stroke-width="1.3" opacity=".55"/>`;
+  }
+  for (const d of rows) {
+    g += `<circle cx="${x(d.day1_close_return)}" cy="${y1}" r="4.5" fill="#C9A04E"/><circle cx="${x(d.aftermarket.latest.stock)}" cy="${y2}" r="4.5" fill="#15121C"/>`;
+    if (d.aftermarket.latest.stock > hi) g += `<text x="${W - 2}" y="${y2 - 12}" text-anchor="end" ${mono} fill="#11804A">${esc(short(d.company))} ${fp(d.aftermarket.latest.stock, 0)} →</text>`;
+  }
   svg.innerHTML = g;
 };
 const ro = new ResizeObserver(draw); ro.observe(svg);
-
-// Range small multiples
-document.getElementById('mult').innerHTML = [...deals].sort((a, b) => a.listing_date.localeCompare(b.listing_date)).map(d => {
-  const has = d.range_position != null;
-  return `<div><span class="t"><span>${esc(short(d.company))}</span><span class="pill">${esc(d.pricing_bucket)}</span></span>
-  ${has ? `<div class="rng"><i style="left:${(d.range_position * 100).toFixed(1)}%"></i></div><small>${esc(d.range_low)}–${esc(d.range_high)} → ${esc(d.offer_price)} ${esc(d.currency)}</small>`
-        : `<div class="rng" style="opacity:.4"></div><small>Fixed at ${esc(d.offer_price)} ${esc(d.currency)}</small>`}</div>`;
-}).join('');
-
-// Bucket bars
-const bk = ORDER.map(b => { const xs = closed.filter(d => d.pricing_bucket === b).map(d => d.day1_close_return); return {b, n: xs.length, m: xs.length ? xs.reduce((s, v) => s + v, 0) / xs.length : null}; }).filter(r => r.n);
-const bmin = Math.min(-0.15, ...bk.map(r => r.m)), bmax = Math.max(0.3, ...bk.map(r => r.m));
-const bx = v => (v - bmin) / (bmax - bmin) * 100;
-document.getElementById('bars').innerHTML = bk.map(r => {
-  const a = bx(Math.min(0, r.m)), w = Math.abs(bx(r.m) - bx(0));
-  return `<div class="r"><span>${r.b} <span class="note">(n=${r.n})</span></span><div class="trk"><span class="zero" style="left:${bx(0)}%"></span><b style="left:${a}%;width:${w}%;background:${BK[r.b]}"></b></div><span class="v ${cls(r.m)}">${fp(r.m)}</span></div>`;
-}).join('');
-const nClose = deals.length - closed.length;
-document.getElementById('barnote').textContent = nClose ? `${nClose} deal without a verified first-day close is left out of the averages.` : '';
-
-// Table
-const COLS = [
-  ['company', 'Company', d => esc(d.company) + `<br><span class="note">${esc(d.sector)}</span>`],
-  ['listing_date', 'Listed', d => `<span style="white-space:nowrap">${esc(d.listing_date)}</span><br><span class="note">${esc(d.exchange)}</span>`],
-  ['backing', 'Backing', d => esc(d.backing) + (d.sponsor ? `<br><span class="note">${esc(d.sponsor)}</span>` : '')],
-  ['range_low', 'Range', d => d.range_low == null ? 'Fixed' : `${esc(d.range_low)}–${esc(d.range_high)}`, 'n'],
-  ['offer_price', 'Offer', d => `<a href="${esc(d.source_pricing)}">${esc(d.offer_price)}</a> ${esc(d.currency)}`, 'n'],
-  ['pricing_bucket', 'Priced', d => `<span class="pill">${esc(d.pricing_bucket)}</span>`],
-  ['deal_size_m', 'Size (m)', d => esc(Number(d.deal_size_m).toLocaleString('en-GB')) + `<br><span class="note">${esc(d.deal_size_note)}</span>`, 'n'],
-  ['day1_open_return', 'Open', d => `<span class="${cls(d.day1_open_return)}">${fp(d.day1_open_return)}</span>`, 'n'],
-  ['day1_close_return', 'Day-one close', d => `<a class="${cls(d.day1_close_return)}" href="${esc(d.source_day1)}">${fp(d.day1_close_return)}</a>`, 'n']
-];
-let sortK = 'listing_date', sortD = 1;
-const tbl = document.getElementById('tbl');
-const renderT = () => {
-  tbl.tHead.rows[0].innerHTML = COLS.map(([k, l, , n]) => `<th class="${n || ''}" aria-sort="${k === sortK ? (sortD > 0 ? 'ascending' : 'descending') : 'none'}"><button data-k="${k}">${l}${k === sortK ? (sortD > 0 ? ' ↑' : ' ↓') : ''}</button></th>`).join('');
-  const s = [...deals].sort((a, b) => { const A = a[sortK], B = b[sortK]; if (A == null) return 1; if (B == null) return -1; return (A > B ? 1 : A < B ? -1 : 0) * sortD; });
-  tbl.tBodies[0].innerHTML = s.map(d => '<tr>' + COLS.map(([, , f, n]) => `<td class="${n || ''}">${f(d)}</td>`).join('') + '</tr>').join('');
-};
-tbl.tHead.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const k = b.dataset.k; sortD = k === sortK ? -sortD : 1; sortK = k; renderT(); });
-renderT();
-
-// Aftermarket
-const af = document.getElementById('after');
-if (D.has_aftermarket) {
-  const H = ['1M', '3M', '6M', '12M'];
-  af.innerHTML = `<div class="scroll"><table class="stack"><thead><tr><th>Company</th><th>Benchmark</th>${H.map(h => `<th class="n">${h} excess</th>`).join('')}<th class="n">Since IPO</th><th class="n">vs index</th></tr></thead><tbody>` +
-    deals.map(d => { const a = d.aftermarket || {}; return `<tr><td>${esc(d.company)}</td><td>${esc(a.benchmark_ticker || '–')}</td>${H.map(h => `<td class="n ${cls(a[h]?.excess)}">${fp(a[h]?.excess)}</td>`).join('')}<td class="n ${cls(a.latest?.stock)}">${fp(a.latest?.stock)}</td><td class="n ${cls(a.latest?.excess)}">${fp(a.latest?.excess)}</td></tr>`; }).join('') + '</tbody></table></div>';
-} else {
-  af.innerHTML = `<div class="empty"><b>Not yet calculated.</b> Aftermarket returns need daily prices. Run <code>python pipeline/build_dataset.py --prices</code> on a machine with internet access and <code>yfinance</code> installed. The table fills in automatically.</div>`;
-}
-
-// Sources and footer
-document.getElementById('srcs').innerHTML = deals.map(d => `<li>${esc(d.company)}: <a href="${esc(d.source_pricing)}">${esc(host(d.source_pricing))}</a> (pricing), <a href="${esc(d.source_day1)}">${esc(host(d.source_day1))}</a> (first day)</li>`).join('');
-document.getElementById('foot').textContent = `Built by Enrique Munoz Porras. Dataset generated ${D.generated || '–'}. Code and data: data/deals.csv and pipeline/build_dataset.py. Not investment advice.`;
 }
 </script>
 </body>
